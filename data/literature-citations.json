@@ -1,0 +1,95 @@
+{
+  "dataset": "conversational-pitch-norms",
+  "version": "1.0.0",
+  "published_utc": "2026-12-15",
+  "publisher": "ShortConvos (Known by One, LLC)",
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "methodology_url": "https://shortconvos.com/methodology",
+  "api_url": "https://shortconvos.com/api/v1/pitch-reference",
+  "non_clinical_notice": "Literature-grounded acoustic reference bands and browser DSP specifications only — no user audio, no first-party user counts, and not clinical speech-pathology norms.",
+  "table": "literature-citations",
+  "row_count": 8,
+  "records": [
+    {
+      "id": "baken-orlikoff-2000",
+      "authors": "Baken, R. J., & Orlikoff, R. F.",
+      "year": 2000,
+      "title": "Clinical Measurement of Speech and Voice (2nd ed.)",
+      "venue": "Singular Publishing Group / Thomson Learning (San Diego)",
+      "doi_or_isbn": "ISBN 978-1565938694",
+      "url": "https://openlibrary.org/isbn/1565938690",
+      "role_in_pipeline": "Reference textbook grounding adult male (85–155 Hz) and adult female (165–255 Hz) conversational F0 bands."
+    },
+    {
+      "id": "simpson-2009",
+      "authors": "Simpson, A. P.",
+      "year": 2009,
+      "title": "Phonetic differences between male and female speech",
+      "venue": "Language and Linguistics Compass, 3(2), 621–640",
+      "doi_or_isbn": "10.1111/j.1749-818X.2009.00125.x",
+      "url": "https://doi.org/10.1111/j.1749-818X.2009.00125.x",
+      "role_in_pipeline": "Documents bimodal sex differences in adult speaking fundamental frequency and anatomical/sociophonetic factors."
+    },
+    {
+      "id": "yang-2024",
+      "authors": "Yang, B.",
+      "year": 2024,
+      "title": "The fundamental frequency (f0) distribution of American speakers in a spontaneous speech corpus",
+      "venue": "Phonetics and Speech Sciences, 16(1), 11–16",
+      "doi_or_isbn": "10.13064/KSSS.2024.16.1.011",
+      "url": "https://doi.org/10.13064/KSSS.2024.16.1.011",
+      "role_in_pipeline": "Empirical spontaneous-speech F0 distribution benchmark (non-outlier span 75–339 Hz; medians: 113 Hz male, 181 Hz female, 145 Hz pooled)."
+    },
+    {
+      "id": "pisanski-sorokowski-2021",
+      "authors": "Pisanski, K., & Sorokowski, P.",
+      "year": 2021,
+      "title": "Human stress detection: Cortisol levels in stressed speakers predict voice-based judgments of stress",
+      "venue": "Perception, 50(1), 80–87",
+      "doi_or_isbn": "10.1177/0301006620978378",
+      "url": "https://doi.org/10.1177/0301006620978378",
+      "role_in_pipeline": "Empirical basis for monitoring within-speaker pitch shifts under acute social stress while avoiding universal clinical cutoffs."
+    },
+    {
+      "id": "yuan-liberman-cieri-2006",
+      "authors": "Yuan, J., Liberman, M., & Cieri, C.",
+      "year": 2006,
+      "title": "Towards an integrated understanding of speaking rate in conversation",
+      "venue": "Interspeech 2006 (ISCA), pp. 1795–1798",
+      "doi_or_isbn": "10.21437/Interspeech.2006-204",
+      "url": "https://doi.org/10.21437/Interspeech.2006-204",
+      "role_in_pipeline": "Corpus evidence showing conversational speaking rate varies with utterance length, demographics, and pause inclusion vs exclusion."
+    },
+    {
+      "id": "dejong-wempe-2009",
+      "authors": "de Jong, N. H., & Wempe, T.",
+      "year": 2009,
+      "title": "Praat script to detect syllable nuclei and measure speech rate automatically",
+      "venue": "Behavior Research Methods, 41(2), 385–390",
+      "doi_or_isbn": "10.3758/BRM.41.2.385",
+      "url": "https://doi.org/10.3758/BRM.41.2.385",
+      "role_in_pipeline": "Foundational intensity-peak syllable-nucleus detection method inspiring ShortConvos' browser RMS-envelope cadence estimator."
+    },
+    {
+      "id": "mcaleer-todorov-belin-2014",
+      "authors": "McAleer, P., Todorov, A., & Belin, P.",
+      "year": 2014,
+      "title": "How do you say 'hello'? Personality impressions from brief novel voices",
+      "venue": "PLOS ONE, 9(3), e90779",
+      "doi_or_isbn": "10.1371/journal.pone.0090779",
+      "url": "https://doi.org/10.1371/journal.pone.0090779",
+      "role_in_pipeline": "Speech-perception evidence on rapid first-impression listener judgments (trustworthiness/warmth and dominance/authority) from brief voice clips."
+    },
+    {
+      "id": "munro-derwing-1995",
+      "authors": "Munro, M. J., & Derwing, T. M.",
+      "year": 1995,
+      "title": "Foreign accent, comprehensibility, and intelligibility in the speech of second language learners",
+      "venue": "Language Learning, 45(1), 73–97",
+      "doi_or_isbn": "10.1111/j.1467-1770.1995.tb00963.x",
+      "url": "https://doi.org/10.1111/j.1467-1770.1995.tb00963.x",
+      "role_in_pipeline": "Establishes that accentedness is distinct from intelligibility and comprehensibility — grounding ShortConvos' accent-neutrality scoring policy."
+    }
+  ]
+}

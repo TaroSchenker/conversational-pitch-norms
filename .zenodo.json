@@ -1,0 +1,63 @@
+{
+  "title": "Conversational Pitch Norms (F0), Semitone Drift & Speech Cadence Reference Dataset",
+  "upload_type": "dataset",
+  "description": "<p>Literature-grounded open reference dataset of adult conversational fundamental frequency (F0, Hz) bands, vocal-register intervals, speaking-rate (WPM / syllables per second) benchmarks, and reproducible browser Web Audio signal-processing specifications from ShortConvos. Includes: (1) adult male (85-155 Hz, median ~115-120 Hz), adult female (165-255 Hz, median ~205-215 Hz), and combined conversational F0 reference bands grounded in Baken &amp; Orlikoff (2000) and Simpson (2009), alongside spontaneous-speech corpus benchmarks from Yang (2024); (2) seven contiguous vocal-register descriptor intervals with 12-TET A4=440 Hz musical note conversions; (3) conversational speaking-rate benchmarks (120-160 WPM / 2.9-3.9 syllables/sec at 1.45 syllables/word) grounded in Yuan, Liberman &amp; Cieri (2006) and de Jong &amp; Wempe (2009); (4) exact Web Audio DSP constants for normalized autocorrelation pitch estimation (65-340 Hz), sub-harmonic octave guards, +/-1.5 semitone calm-vs-pressure drift, and RMS syllable-peak cadence; and (5) a structured bibliography of eight peer-reviewed speech-acoustics references with DOIs/ISBN. Contains reference standards and methodology specifications only — no audio recordings, no individual data, and no clinical cutoffs. JSON and CSV, CC BY 4.0.</p><p>Primary documentation and public API: <a href=\"https://shortconvos.com/methodology\">https://shortconvos.com/methodology</a>, <a href=\"https://shortconvos.com/developers\">https://shortconvos.com/developers</a>, and <a href=\"https://shortconvos.com/api/v1/pitch-reference\">https://shortconvos.com/api/v1/pitch-reference</a>.</p><p>Credit line: Conversational pitch norms and speech cadence reference dataset by <a href=\"https://shortconvos.com/methodology\">ShortConvos</a> (CC BY 4.0).</p>",
+  "creators": [
+    {
+      "name": "ShortConvos",
+      "affiliation": "Known by One, LLC"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "fundamental frequency",
+    "F0",
+    "voice pitch norms",
+    "speech acoustics",
+    "prosody",
+    "speaking rate",
+    "WPM",
+    "syllables per second",
+    "semitone drift",
+    "Web Audio API",
+    "open data",
+    "JSON",
+    "CSV"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://shortconvos.com/methodology",
+      "relation": "isDocumentedBy",
+      "scheme": "url",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://shortconvos.com/developers",
+      "relation": "isDocumentedBy",
+      "scheme": "url",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://shortconvos.com/voice-pitch-analyzer",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://shortconvos.com/deep-voice-test",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://shortconvos.com/speaking-speed-test",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "other"
+    }
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-12-15"
+}

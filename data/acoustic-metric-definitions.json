@@ -1,0 +1,213 @@
+{
+  "dataset": "conversational-pitch-norms",
+  "version": "1.0.0",
+  "published_utc": "2026-12-15",
+  "publisher": "ShortConvos (Known by One, LLC)",
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "methodology_url": "https://shortconvos.com/methodology",
+  "api_url": "https://shortconvos.com/api/v1/pitch-reference",
+  "non_clinical_notice": "Literature-grounded acoustic reference bands and browser DSP specifications only — no user audio, no first-party user counts, and not clinical speech-pathology norms.",
+  "table": "acoustic-metric-definitions",
+  "row_count": 22,
+  "records": [
+    {
+      "id": "pitch_window_min_hz",
+      "category": "pitch_estimation",
+      "symbol_or_name": "MIN_SPEECH_HZ",
+      "value": "65",
+      "unit": "Hz",
+      "definition": "Lower bound of normalized autocorrelation speech pitch search band (lag <= floor(sampleRate / 65)).",
+      "code_reference": "audio-dsp.ts"
+    },
+    {
+      "id": "pitch_window_max_hz",
+      "category": "pitch_estimation",
+      "symbol_or_name": "MAX_SPEECH_HZ",
+      "value": "340",
+      "unit": "Hz",
+      "definition": "Upper bound of normalized autocorrelation speech pitch search band (lag >= floor(sampleRate / 340)).",
+      "code_reference": "audio-dsp.ts"
+    },
+    {
+      "id": "voiced_rms_floor",
+      "category": "pitch_estimation",
+      "symbol_or_name": "VOICED_RMS_FLOOR",
+      "value": "0.014",
+      "unit": "linear_rms_0_to_1",
+      "definition": "Minimum frame RMS energy required for a frame to be treated as voiced speech (normalized PCM16 / 32768).",
+      "code_reference": "audio-dsp.ts"
+    },
+    {
+      "id": "autocorr_threshold",
+      "category": "pitch_estimation",
+      "symbol_or_name": "CORR_THRESHOLD",
+      "value": "0.56",
+      "unit": "correlation_0_to_1",
+      "definition": "Minimum normalized autocorrelation peak required to accept a voiced fundamental frequency candidate.",
+      "code_reference": "audio-dsp.ts"
+    },
+    {
+      "id": "first_peak_ratio",
+      "category": "pitch_estimation",
+      "symbol_or_name": "first_strong_peak_ratio",
+      "value": "0.93",
+      "unit": "ratio_of_global_max",
+      "definition": "Selects the earliest local peak with corr >= globalMaxCorr * 0.93 to prevent halving genuine higher-pitched voices.",
+      "code_reference": "audio-dsp.ts"
+    },
+    {
+      "id": "subharmonic_2t_3t_margin",
+      "category": "pitch_estimation",
+      "symbol_or_name": "subharmonic_corr_margin",
+      "value": "0.015",
+      "unit": "delta_correlation",
+      "definition": "Switches from lag T to 2T or 3T only if the sub-harmonic peak strictly exceeds corr(T) + 0.015 and reaches >= 0.90 * globalMaxCorr.",
+      "code_reference": "audio-dsp.ts"
+    },
+    {
+      "id": "max_jump_semitones",
+      "category": "pitch_estimation",
+      "symbol_or_name": "MAX_JUMP_SEMITONES",
+      "value": "7",
+      "unit": "semitones",
+      "definition": "Running-median jump guard against the last <=40 voiced frames; jumps > 7 st snap to 2T/3T/0.5T harmonic candidates within +/-3.5 st or are rejected.",
+      "code_reference": "audio-dsp.ts"
+    },
+    {
+      "id": "harmonic_snap_limit_st",
+      "category": "pitch_estimation",
+      "symbol_or_name": "harmonicSnapLimitSt",
+      "value": "3.5",
+      "unit": "semitones",
+      "definition": "Maximum distance from runningMedianHz allowed when snapping an octave-error candidate back to a harmonic lag.",
+      "code_reference": "audio-dsp.ts"
+    },
+    {
+      "id": "midi_tuning_reference",
+      "category": "pitch_conversion",
+      "symbol_or_name": "hzToNote",
+      "value": "440",
+      "unit": "Hz",
+      "definition": "Standard 12-TET equal temperament: MIDI = round(69 + 12 * log2(Hz / 440)); nearestNoteHz = 440 * 2^((MIDI - 69) / 12).",
+      "code_reference": "audio-dsp.ts; public-api.ts"
+    },
+    {
+      "id": "trimmed_pitch_spread",
+      "category": "summary_statistics",
+      "symbol_or_name": "pitchRangeSt",
+      "value": "p15..p85",
+      "unit": "semitones",
+      "definition": "Expressive pitch range computed as 12 * log2(p85Hz / p15Hz) rounded to 0.1 st, avoiding single-syllable outlier skew.",
+      "code_reference": "audio-dsp.ts"
+    },
+    {
+      "id": "min_drift_frames",
+      "category": "pressure_drift",
+      "symbol_or_name": "MIN_DRIFT_FRAMES",
+      "value": "40",
+      "unit": "voiced_frames",
+      "definition": "Minimum voiced speech frames required in BOTH calm baseline and 60s pushback round before reporting calm-vs-pressure drift.",
+      "code_reference": "audio-dsp.ts"
+    },
+    {
+      "id": "drift_formula",
+      "category": "pressure_drift",
+      "symbol_or_name": "computePitchDrift",
+      "value": "12 * log2(roundHz / calmHz)",
+      "unit": "semitones",
+      "definition": "Logarithmic semitone shift between round median F0 and calm baseline median F0, rounded to 0.1 st.",
+      "code_reference": "audio-dsp.ts"
+    },
+    {
+      "id": "drift_held_band_st",
+      "category": "pressure_drift",
+      "symbol_or_name": "held_steady_threshold",
+      "value": "1.5",
+      "unit": "semitones",
+      "definition": "Within-speaker calibration band: |drift| <= 1.5 st = held steady; > +1.5 st = pitch rose; < -1.5 st = pitch dropped. Practical practice band, not clinical cutoff.",
+      "code_reference": "audio-dsp.ts; methodology"
+    },
+    {
+      "id": "capture_sample_rate_hz",
+      "category": "capture_framing",
+      "symbol_or_name": "targetRate",
+      "value": "16000",
+      "unit": "Hz",
+      "definition": "AudioWorklet mono PCM16 capture sample rate for live acoustic analysis.",
+      "code_reference": "audio-dsp.ts"
+    },
+    {
+      "id": "capture_chunk_samples",
+      "category": "capture_framing",
+      "symbol_or_name": "chunkSamples",
+      "value": "1280",
+      "unit": "samples",
+      "definition": "Analysis frame length (1280 samples at 16 kHz = 80 ms / 0.08 s per frame).",
+      "code_reference": "audio-dsp.ts"
+    },
+    {
+      "id": "cadence_long_pause_sec",
+      "category": "speaking_cadence",
+      "symbol_or_name": "longPauseFrames_sec",
+      "value": "0.5",
+      "unit": "seconds",
+      "definition": "Silent runs >= 0.5 s (plus leading/trailing silence) are excluded from active speaking duration when computing cadence.",
+      "code_reference": "audio-dsp.ts"
+    },
+    {
+      "id": "cadence_rms_smoother",
+      "category": "speaking_cadence",
+      "symbol_or_name": "3_point_weighted_smoother",
+      "value": "0.15, 0.70, 0.15",
+      "unit": "weights",
+      "definition": "Three-point weighted RMS envelope smoother applied before local-maximum syllable peak detection.",
+      "code_reference": "audio-dsp.ts"
+    },
+    {
+      "id": "cadence_min_peak_gap_sec",
+      "category": "speaking_cadence",
+      "symbol_or_name": "minPeakGapFrames_sec",
+      "value": "0.11",
+      "unit": "seconds",
+      "definition": "Minimum separation (110 ms) between consecutive syllable energy peaks.",
+      "code_reference": "audio-dsp.ts"
+    },
+    {
+      "id": "cadence_valley_ratio",
+      "category": "speaking_cadence",
+      "symbol_or_name": "valley_prominence_ratio",
+      "value": "1.12",
+      "unit": "ratio",
+      "definition": "A new syllable peak after the first must reach at least 1.12x the lowest RMS valley since the prior peak and exceed max(1.15 * VOICED_RMS_FLOOR, 0.45 * medianVoiced).",
+      "code_reference": "audio-dsp.ts"
+    },
+    {
+      "id": "cadence_syllables_per_word",
+      "category": "speaking_cadence",
+      "symbol_or_name": "syllables_per_word",
+      "value": "1.45",
+      "unit": "syllables/word",
+      "definition": "Conversion factor from active syllables/sec to estimated conversational WPM: estimatedWpm = round((syllablesPerSec * 60) / 1.45); raw rate clamped to 0..9 syl/s.",
+      "code_reference": "audio-dsp.ts; methodology"
+    },
+    {
+      "id": "public_api_pitch_bounds_hz",
+      "category": "public_api",
+      "symbol_or_name": "PITCH_MIN_HZ..PITCH_MAX_HZ",
+      "value": "50..500",
+      "unit": "Hz",
+      "definition": "Accepted query parameter range for GET https://shortconvos.com/api/v1/pitch-reference?hz=<value>.",
+      "code_reference": "public-api.ts"
+    },
+    {
+      "id": "voice_score_weights",
+      "category": "scoring_rubric",
+      "symbol_or_name": "VOICE_SCORE_WEIGHTS",
+      "value": "30/28/22/20",
+      "unit": "percent",
+      "definition": "Fixed 0–100 observational delivery weights: Composure 30%, Authority 28%, Clarity 22%, Warmth 20%.",
+      "code_reference": "methodology/page.tsx"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+band_order,id,min_hz_inclusive,max_hz_exclusive,max_inclusive,min_note,max_note_boundary,register_descriptor,vs_all_adults,vs_adult_male,vs_adult_female
+1,very-low-bass,50.0,85.0,False,G1,F2,Very low bass register (below typical adult male conversational band),below,below,below
+2,low-conversational,85.0,115.0,False,F2,A#2,Low conversational register (lower adult male conversational band),within,within,below
+3,mid-low-conversational,115.0,155.0,True,A#2,D#3,Mid-low conversational register (mid-to-upper adult male conversational band),within,within,below
+4,mid-overlap,155.0,165.0,False,D#3,E3,Mid overlap register (between published adult male and adult female conversational bands),within,above,below
+5,mid-high-conversational,165.0,205.0,False,E3,G#3,Mid-high conversational register (lower adult female conversational band),within,above,within
+6,high-conversational,205.0,255.0,True,G#3,C4,High conversational register (mid-to-upper adult female conversational band),within,above,within
+7,elevated-conversational,255.0,500.0,True,C4,B4,Elevated conversational register (above typical adult female conversational band),above,above,above

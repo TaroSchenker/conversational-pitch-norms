@@ -1,0 +1,23 @@
+id,category,symbol_or_name,value,unit,definition,code_reference
+pitch_window_min_hz,pitch_estimation,MIN_SPEECH_HZ,65,Hz,Lower bound of normalized autocorrelation speech pitch search band (lag <= floor(sampleRate / 65)).,audio-dsp.ts
+pitch_window_max_hz,pitch_estimation,MAX_SPEECH_HZ,340,Hz,Upper bound of normalized autocorrelation speech pitch search band (lag >= floor(sampleRate / 340)).,audio-dsp.ts
+voiced_rms_floor,pitch_estimation,VOICED_RMS_FLOOR,0.014,linear_rms_0_to_1,Minimum frame RMS energy required for a frame to be treated as voiced speech (normalized PCM16 / 32768).,audio-dsp.ts
+autocorr_threshold,pitch_estimation,CORR_THRESHOLD,0.56,correlation_0_to_1,Minimum normalized autocorrelation peak required to accept a voiced fundamental frequency candidate.,audio-dsp.ts
+first_peak_ratio,pitch_estimation,first_strong_peak_ratio,0.93,ratio_of_global_max,Selects the earliest local peak with corr >= globalMaxCorr * 0.93 to prevent halving genuine higher-pitched voices.,audio-dsp.ts
+subharmonic_2t_3t_margin,pitch_estimation,subharmonic_corr_margin,0.015,delta_correlation,Switches from lag T to 2T or 3T only if the sub-harmonic peak strictly exceeds corr(T) + 0.015 and reaches >= 0.90 * globalMaxCorr.,audio-dsp.ts
+max_jump_semitones,pitch_estimation,MAX_JUMP_SEMITONES,7,semitones,Running-median jump guard against the last <=40 voiced frames; jumps > 7 st snap to 2T/3T/0.5T harmonic candidates within +/-3.5 st or are rejected.,audio-dsp.ts
+harmonic_snap_limit_st,pitch_estimation,harmonicSnapLimitSt,3.5,semitones,Maximum distance from runningMedianHz allowed when snapping an octave-error candidate back to a harmonic lag.,audio-dsp.ts
+midi_tuning_reference,pitch_conversion,hzToNote,440,Hz,Standard 12-TET equal temperament: MIDI = round(69 + 12 * log2(Hz / 440)); nearestNoteHz = 440 * 2^((MIDI - 69) / 12).,audio-dsp.ts; public-api.ts
+trimmed_pitch_spread,summary_statistics,pitchRangeSt,p15..p85,semitones,"Expressive pitch range computed as 12 * log2(p85Hz / p15Hz) rounded to 0.1 st, avoiding single-syllable outlier skew.",audio-dsp.ts
+min_drift_frames,pressure_drift,MIN_DRIFT_FRAMES,40,voiced_frames,Minimum voiced speech frames required in BOTH calm baseline and 60s pushback round before reporting calm-vs-pressure drift.,audio-dsp.ts
+drift_formula,pressure_drift,computePitchDrift,12 * log2(roundHz / calmHz),semitones,"Logarithmic semitone shift between round median F0 and calm baseline median F0, rounded to 0.1 st.",audio-dsp.ts
+drift_held_band_st,pressure_drift,held_steady_threshold,1.5,semitones,"Within-speaker calibration band: |drift| <= 1.5 st = held steady; > +1.5 st = pitch rose; < -1.5 st = pitch dropped. Practical practice band, not clinical cutoff.",audio-dsp.ts; methodology
+capture_sample_rate_hz,capture_framing,targetRate,16000,Hz,AudioWorklet mono PCM16 capture sample rate for live acoustic analysis.,audio-dsp.ts
+capture_chunk_samples,capture_framing,chunkSamples,1280,samples,Analysis frame length (1280 samples at 16 kHz = 80 ms / 0.08 s per frame).,audio-dsp.ts
+cadence_long_pause_sec,speaking_cadence,longPauseFrames_sec,0.5,seconds,Silent runs >= 0.5 s (plus leading/trailing silence) are excluded from active speaking duration when computing cadence.,audio-dsp.ts
+cadence_rms_smoother,speaking_cadence,3_point_weighted_smoother,"0.15, 0.70, 0.15",weights,Three-point weighted RMS envelope smoother applied before local-maximum syllable peak detection.,audio-dsp.ts
+cadence_min_peak_gap_sec,speaking_cadence,minPeakGapFrames_sec,0.11,seconds,Minimum separation (110 ms) between consecutive syllable energy peaks.,audio-dsp.ts
+cadence_valley_ratio,speaking_cadence,valley_prominence_ratio,1.12,ratio,"A new syllable peak after the first must reach at least 1.12x the lowest RMS valley since the prior peak and exceed max(1.15 * VOICED_RMS_FLOOR, 0.45 * medianVoiced).",audio-dsp.ts
+cadence_syllables_per_word,speaking_cadence,syllables_per_word,1.45,syllables/word,Conversion factor from active syllables/sec to estimated conversational WPM: estimatedWpm = round((syllablesPerSec * 60) / 1.45); raw rate clamped to 0..9 syl/s.,audio-dsp.ts; methodology
+public_api_pitch_bounds_hz,public_api,PITCH_MIN_HZ..PITCH_MAX_HZ,50..500,Hz,Accepted query parameter range for GET https://shortconvos.com/api/v1/pitch-reference?hz=<value>.,public-api.ts
+voice_score_weights,scoring_rubric,VOICE_SCORE_WEIGHTS,30/28/22/20,percent,"Fixed 0–100 observational delivery weights: Composure 30%, Authority 28%, Clarity 22%, Warmth 20%.",methodology/page.tsx
