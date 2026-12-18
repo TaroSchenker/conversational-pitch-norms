@@ -1,6 +1,6 @@
 # Conversational Pitch Norms (F0) & Speech Cadence Reference Dataset (JSON and CSV)
 
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/) [![Hugging Face dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-shortconvos%2Fconversational--pitch--norms-yellow)](https://huggingface.co/datasets/shortconvos/conversational-pitch-norms)
 
 Machine-readable reference tables for adult conversational fundamental frequency (`F0`, Hz), vocal-register intervals (`A4 = 440 Hz`, 12-TET), speaking-rate benchmarks (`WPM` and `syllables/sec`), reproducible browser Web Audio acoustic-pipeline constants, and peer-reviewed speech-acoustics citations from [ShortConvos](https://shortconvos.com).
 
@@ -66,6 +66,17 @@ curl "https://shortconvos.com/api/v1/pitch-reference?hz=140"
 ---
 
 ## Quickstart
+
+### Hugging Face `datasets`
+
+The same tables are on the Hugging Face Hub as [`shortconvos/conversational-pitch-norms`](https://huggingface.co/datasets/shortconvos/conversational-pitch-norms) (configs `default`, `vocal_register_bands`, `speaking_rate_norms`, `acoustic_metric_definitions`, `literature_citations`):
+
+```python
+from datasets import load_dataset
+
+f0 = load_dataset("shortconvos/conversational-pitch-norms", split="train")
+dsp = load_dataset("shortconvos/conversational-pitch-norms", "acoustic_metric_definitions", split="train")
+```
 
 ### Python
 
