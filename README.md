@@ -1,6 +1,6 @@
 # Conversational Pitch Norms (F0) & Speech Cadence Reference Dataset (JSON and CSV)
 
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/) [![Hugging Face dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-shortconvos%2Fconversational--pitch--norms-yellow)](https://huggingface.co/datasets/shortconvos/conversational-pitch-norms)
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/) [![Hugging Face dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-shortconvos%2Fconversational--pitch--norms-yellow)](https://huggingface.co/datasets/shortconvos/conversational-pitch-norms) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25387482.svg)](https://doi.org/10.5281/zenodo.25387482)
 
 Machine-readable reference tables for adult conversational fundamental frequency (`F0`, Hz), vocal-register intervals (`A4 = 440 Hz`, 12-TET), speaking-rate benchmarks (`WPM` and `syllables/sec`), reproducible browser Web Audio acoustic-pipeline constants, and peer-reviewed speech-acoustics citations from [ShortConvos](https://shortconvos.com).
 
@@ -128,6 +128,7 @@ console.log("Loaded DSP definitions:", metrics.row_count);
   year         = 2026,
   publisher    = {Known by One, LLC},
   version      = {1.0.0},
+  doi          = {10.5281/zenodo.25387482},
   url          = {https://shortconvos.com/methodology},
   note         = {Literature-grounded adult F0 norms, vocal-register intervals, speaking-rate benchmarks, and browser Web Audio DSP definitions. CC BY 4.0.}
 }
